@@ -18,7 +18,7 @@ import {
   CheckCircle2,
   ArrowRight
 } from 'lucide-react';
-import { NAV_LINKS, CATEGORIES, SERVICES, PORTFOLIO, FAQS } from './constants';
+import { NAV_LINKS, CATEGORIES, SERVICES, PORTFOLIO, FAQS } from './constants.tsx';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,15 +33,23 @@ const Header = () => {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsMenuOpen(false);
+    
+    if (href === '#home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
+      const headerOffset = window.innerWidth >= 1024 ? 80 : 70;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
       window.scrollTo({
-        top: element.offsetTop - (window.innerWidth >= 1024 ? 80 : 70),
+        top: offsetPosition,
         behavior: 'smooth'
       });
-    } else if (href === '#home' || href === '#') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -73,9 +81,9 @@ const Header = () => {
           <a href="#appointment" onClick={(e) => handleLinkClick(e, '#appointment')} className="bg-yellow-400 text-black px-6 py-2.5 rounded-sm font-bold text-sm hover:bg-white transition-all uppercase">
             Book Appointment
           </a>
-          <a href="tel:+919876543210" className="flex items-center gap-2 text-white font-bold bg-white/10 px-4 py-2 rounded-sm hover:bg-white/20 transition-colors">
+          <a href="tel:+918861019817" className="flex items-center gap-2 text-white font-bold bg-white/10 px-4 py-2 rounded-sm hover:bg-white/20 transition-colors">
             <Phone size={16} className="text-yellow-400" />
-            <span>+91 98765 43210</span>
+            <span>+91 88610 19817</span>
           </a>
         </div>
 
@@ -139,10 +147,10 @@ const Hero = () => (
       </p>
       
       <div className="mt-12 flex flex-col md:flex-row gap-4 justify-center">
-        <a href="#appointment" className="bg-yellow-400 text-black px-10 py-4 rounded-sm font-black uppercase tracking-wider hover:bg-white hover:scale-105 transition-all shadow-2xl">
+        <a href="#appointment" className="bg-yellow-400 text-black px-10 py-4 rounded-sm font-black uppercase tracking-wider hover:bg-white hover:scale-105 transition-all shadow-2xl text-center">
           Get Started
         </a>
-        <a href="#portfolio" className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-4 rounded-sm font-black uppercase tracking-wider hover:bg-white/20 transition-all">
+        <a href="#portfolio" className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-4 rounded-sm font-black uppercase tracking-wider hover:bg-white/20 transition-all text-center">
           Our Works
         </a>
       </div>
@@ -321,7 +329,6 @@ const Services = () => (
           </div>
         ))}
         
-        {/* Trust Card */}
         <div className="bg-yellow-400 p-8 lg:p-12 flex flex-col justify-center rounded-sm">
           <h2 className="text-4xl md:text-5xl font-black text-black mb-6 leading-[0.9] uppercase tracking-tighter">Leading <br/>Architecture <br/>Expertise</h2>
           <p className="text-black text-xl font-bold mb-8 italic opacity-80">Transforming Blank Spaces Into Elegant Structures That Inspire Living</p>
@@ -363,7 +370,7 @@ const Process = () => (
         </div>
         
         <div className="lg:w-2/3 relative flex items-center">
-          <div className="w-full bg-gray-100 relative overflow-hidden rounded-sm min-h-[400px] lg:min-h-[600px] group shadow-2xl">
+          <div className="w-full bg-gray-100 relative overflow-hidden rounded-sm min-h-[400px] lg:min-h-[600px] group shadow-2xl clip-path-polygon">
             <img 
               src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=1000" 
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-[3000ms] group-hover:scale-110" 
@@ -374,7 +381,7 @@ const Process = () => (
               <span className="text-8xl lg:text-9xl font-black text-gray-100/50 absolute -top-10 left-0 w-full -z-10 select-none">03</span>
               <h3 className="text-3xl lg:text-5xl font-black text-black mb-4 lg:mb-6 uppercase tracking-tight">Execution</h3>
               <p className="text-gray-600 mb-8 lg:mb-10 text-base lg:text-lg font-medium">Our project managers oversee construction, ensuring timelines and quality standards are met within promised timeframes.</p>
-              <a href="#appointment" className="inline-block bg-black text-white px-10 py-4 font-black uppercase tracking-widest hover:bg-yellow-400 hover:text-black transition-all w-full md:w-fit">
+              <a href="#appointment" className="inline-block bg-black text-white px-10 py-4 font-black uppercase tracking-widest hover:bg-yellow-400 hover:text-black transition-all w-full md:w-fit text-center">
                 Start Building
               </a>
             </div>
@@ -434,7 +441,7 @@ const Webinar = () => (
        <span className="text-yellow-400 font-black text-xl md:text-2xl tracking-[0.4em] uppercase mb-6 block">Exclusive Webinar</span>
        <h2 className="text-3xl md:text-6xl lg:text-7xl font-black text-white mb-10 max-w-4xl mx-auto uppercase leading-tight tracking-tighter">Why You Should Hire an Architect for Your Dream Home</h2>
        <p className="text-white text-lg md:text-xl mb-12 opacity-80 font-medium italic">Hosted by: Ar. Mahantesh Yalameli — Principal Architect</p>
-       <button className="bg-yellow-400 text-black px-12 py-5 rounded-sm font-black uppercase tracking-widest hover:bg-white hover:scale-105 transition-all shadow-2xl w-full sm:w-fit">
+       <button className="bg-yellow-400 text-black px-12 py-5 rounded-sm font-black uppercase tracking-widest hover:bg-white hover:scale-105 transition-all shadow-2xl w-full sm:w-fit text-center">
          Enroll Now — Free Entry
        </button>
     </div>

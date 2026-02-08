@@ -12,21 +12,46 @@
         font-family: 'Inter', sans-serif;
         scroll-behavior: smooth;
       }
-      .bg-primary { background-color: #facc15; } /* Tailwind yellow-400 */
+      .bg-primary { background-color: #facc15; }
       .text-primary { color: #facc15; }
+      
+      /* Architectural clip-path for sections */
+      .clip-path-polygon {
+        clip-path: polygon(0% 0%, 100% 5%, 100% 100%, 0% 95%);
+      }
+      
+      @media (min-width: 1024px) {
+        .clip-path-polygon {
+          clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+        }
+      }
+
+      /* Custom scrollbar for premium feel */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #facc15;
+        border-radius: 10px;
+      }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4"
-  }
-}
-</script>
-</head>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.4",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react-dom": "https://esm.sh/react-dom@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+      }
+    }
+    </script>
+  </head>
   <body class="bg-white text-gray-900">
     <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
   </body>
 </html>
